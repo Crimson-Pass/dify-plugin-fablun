@@ -1,0 +1,38 @@
+identity:
+  author: fablun
+  name: fablun
+  label:
+    en_US: Fablun
+    zh_Hans: Fablun
+  description:
+    en_US: Unified API for H3 Pro Video Swap ($0.025/s), H3 Max, MAGI-2, Seedance 2.5, Kling 4.0, Veo 3.1, FLUX 3, and GPT Image 2.
+    zh_Hans: Fablun 统一多模型视频与图像 API（含 H3 Pro 换物/换人、H3 Max、MAGI-2、Seedance 2.5、Kling 4.0、Veo 3.1、FLUX 3）。
+  icon: icon.svg
+credentials_for_provider:
+  api_key:
+    type: secret-input
+    required: true
+    label:
+      en_US: Fablun API Key
+      zh_Hans: Fablun API Key
+    placeholder:
+      en_US: sk-fablun-...
+      zh_Hans: sk-fablun-...
+    help:
+      en_US: Get your API key at https://fablun.com/dashboard ($1.00 free H3 Pro credit on signup).
+      zh_Hans: 前往 https://fablun.com/dashboard 获取 API Key（新注册送 $1.00 H3 Pro 免费额度）。
+  base_url:
+    type: text-input
+    required: false
+    default: https://fablun.com
+    label:
+      en_US: Base URL
+      zh_Hans: API Base URL
+tools:
+  - tools/swap_video.yaml
+  - tools/generate_video.yaml
+  - tools/generate_image.yaml
+  - tools/quote_model.yaml
+extra:
+  python:
+    source: provider/fablun.py

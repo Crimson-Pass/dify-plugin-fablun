@@ -1,0 +1,61 @@
+identity:
+  name: generate_image
+  author: fablun
+  label:
+    en_US: Generate Image
+    zh_Hans: 生成图像
+description:
+  human:
+    en_US: Generate or edit images across Fablun H3 Image, FLUX 3, GPT Image 2, Nano Banana Pro, Seedream 5.5, and Kling Image 4.0.
+    zh_Hans: 调用 Fablun 生成或编辑图像（H3 Image、FLUX 3、GPT Image 2、Nano Banana Pro、Seedream 5.5 等）。
+  llm: Generate or edit an image from a text prompt and optional reference HTTPS image URL via Fablun API.
+parameters:
+  - name: model
+    type: string
+    required: true
+    default: flux-3
+    label:
+      en_US: Model
+      zh_Hans: 模型标识
+    human_description:
+      en_US: Image model slug such as h3-image, flux-3, gpt-image-2, nano-banana-2.1, nano-banana-pro, or seedream-5.5.
+      zh_Hans: 图像模型标识，例如 h3-image、flux-3、gpt-image-2、nano-banana-pro、seedream-5.5。
+    llm_description: Fablun image model slug.
+    form: llm
+  - name: prompt
+    type: string
+    required: true
+    label:
+      en_US: Prompt
+      zh_Hans: 提示词
+    human_description:
+      en_US: Prompt describing the desired image or edit.
+      zh_Hans: 图像生成或编辑提示词。
+    llm_description: Prompt for image generation or editing.
+    form: llm
+  - name: aspect_ratio
+    type: string
+    required: false
+    default: "1:1"
+    label:
+      en_US: Aspect Ratio
+      zh_Hans: 画面比例
+    human_description:
+      en_US: Aspect ratio (1:1, 16:9, 9:16, 4:3, 3:4).
+      zh_Hans: 画面比例（1:1、16:9、9:16、4:3、3:4）。
+    llm_description: Aspect ratio.
+    form: llm
+  - name: reference_image_url
+    type: string
+    required: false
+    label:
+      en_US: Reference Image URL
+      zh_Hans: 参考图 URL
+    human_description:
+      en_US: Optional HTTPS image URL for editing or style reference.
+      zh_Hans: 可选参考图 HTTPS 链接。
+    llm_description: Optional HTTPS image URL for editing.
+    form: llm
+extra:
+  python:
+    source: tools/generate_image.py

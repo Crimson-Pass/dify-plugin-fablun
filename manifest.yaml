@@ -1,0 +1,31 @@
+version: 0.1.0
+type: plugin
+author: fablun
+name: fablun
+label:
+  en_US: Fablun AI Video & Image
+  zh_Hans: Fablun AI 视频与图像
+description:
+  en_US: Pay-as-you-go AI video & image generation and H3 Pro Object/Character Video Swap across 20 frontier models (H3 Pro, H3 Max, MAGI-2, Seedance 2.5, Kling 4.0, Veo 3.1, FLUX 3, GPT Image 2).
+  zh_Hans: Fablun 统一多模型视频与图像生成及 H3 Pro 视频换物/换人插件，单 Key 覆盖 20 款前沿视觉模型，按秒透明计费、失败自动退款。
+icon: icon.svg
+resource:
+  memory: 268435456
+  permission:
+    tool:
+      enabled: true
+plugins:
+  tools:
+    - provider/fablun.yaml
+meta:
+  version: 0.1.0
+  arch:
+    - amd64
+    - arm64
+  runner:
+    language: python
+    version: "3.12"
+    entrypoint: main
+created_at: 2026-12-08T00:00:00Z
+privacy: PRIVACY.md
+repo: https://github.com/Crimson-Pass/dify-plugin-fablun

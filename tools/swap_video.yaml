@@ -1,0 +1,120 @@
+identity:
+  name: swap_video
+  author: fablun
+  label:
+    en_US: Swap Video Object / Character (H3 Pro)
+    zh_Hans: 视频换物 / 换人 (H3 Pro)
+description:
+  human:
+    en_US: Replace a product, object, or character inside a video clip using Fablun H3 Pro ($0.025/s 480p) while locking camera motion and lighting.
+    zh_Hans: 使用 Fablun H3 Pro 将原视频中的商品或人物替换为参考图主体，保持运镜与光影一致。
+  llm: Swap an object or character inside an MP4 video URL with reference image URL(s) using Fablun H3 Pro.
+parameters:
+  - name: video_url
+    type: string
+    required: true
+    label:
+      en_US: Source Video URL
+      zh_Hans: 原视频 URL
+    human_description:
+      en_US: HTTPS URL of the source MP4 clip.
+      zh_Hans: 原视频的 HTTPS 链接。
+    llm_description: HTTPS URL of the source MP4 video.
+    form: llm
+  - name: ref_image_url
+    type: string
+    required: true
+    label:
+      en_US: Reference Image URL(s)
+      zh_Hans: 参考图 URL
+    human_description:
+      en_US: One or more comma-separated HTTPS URLs of the replacement product or character.
+      zh_Hans: 替换目标商品或人物的 HTTPS 图片链接（多张可用英文逗号分隔）。
+    llm_description: HTTPS URL (or comma-separated URLs, max 4) of replacement reference image(s).
+    form: llm
+  - name: mode
+    type: select
+    required: false
+    default: object_swap
+    options:
+      - value: object_swap
+        label:
+          en_US: Object / Product Swap
+          zh_Hans: 商品 / 物体替换
+      - value: character_swap
+        label:
+          en_US: Character Swap
+          zh_Hans: 人物替换
+      - value: preserve_scene
+        label:
+          en_US: Preserve Scene
+          zh_Hans: 保留场景自由参考
+    label:
+      en_US: Swap Mode
+      zh_Hans: 替换模式
+    human_description:
+      en_US: Swap mode (object_swap, character_swap, preserve_scene).
+      zh_Hans: 替换模式：object_swap、character_swap 或 preserve_scene。
+    llm_description: "Swap mode (object_swap, character_swap, or preserve_scene)."
+    form: llm
+  - name: target
+    type: string
+    required: false
+    label:
+      en_US: Target Object
+      zh_Hans: 目标物体描述
+    human_description:
+      en_US: Object in the source video to replace (used in object_swap).
+      zh_Hans: 要替换的原视频物体名称（object_swap 时可选填）。
+    llm_description: Name of the object in the source clip to replace.
+    form: llm
+  - name: prompt
+    type: string
+    required: false
+    label:
+      en_US: Prompt
+      zh_Hans: 提示词
+    human_description:
+      en_US: Optional swap instruction; default server template is used when omitted.
+      zh_Hans: 可选替换指令；留空将由服务端自动补齐最佳模板。
+    llm_description: Optional instruction describing the swap.
+    form: llm
+  - name: resolution
+    type: string
+    required: false
+    default: 480p
+    label:
+      en_US: Resolution
+      zh_Hans: 分辨率
+    human_description:
+      en_US: Output resolution (480p or 720p).
+      zh_Hans: 输出分辨率（480p 或 720p）。
+    llm_description: 480p or 720p.
+    form: llm
+  - name: duration
+    type: number
+    required: false
+    default: 5
+    label:
+      en_US: Duration (Seconds)
+      zh_Hans: 时长（秒）
+    human_description:
+      en_US: Clip duration (5, 10, or 12 seconds).
+      zh_Hans: 视频时长（5、10 或 12 秒）。
+    llm_description: Duration in seconds (5, 10, or 12).
+    form: llm
+  - name: ratio
+    type: string
+    required: false
+    default: "16:9"
+    label:
+      en_US: Aspect Ratio
+      zh_Hans: 画面比例
+    human_description:
+      en_US: Aspect ratio (16:9, 9:16, 1:1, 3:4, 4:3).
+      zh_Hans: 画面比例（16:9、9:16、1:1、3:4、4:3）。
+    llm_description: Aspect ratio.
+    form: llm
+extra:
+  python:
+    source: tools/swap_video.py

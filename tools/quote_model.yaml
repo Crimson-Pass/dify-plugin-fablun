@@ -1,0 +1,63 @@
+identity:
+  name: quote_model
+  author: fablun
+  label:
+    en_US: Quote Model Price (USD)
+    zh_Hans: 查询模型报价 (USD)
+description:
+  human:
+    en_US: Get a zero-cost live USD cost quote from Fablun before submitting generation jobs.
+    zh_Hans: 在提交生成任务前，零费用查询 Fablun 模型的实时美元报价。
+  llm: Get a zero-cost USD price quote for a Fablun video or image model and parameter specification.
+parameters:
+  - name: model
+    type: string
+    required: true
+    default: h3-pro
+    label:
+      en_US: Model
+      zh_Hans: 模型标识
+    human_description:
+      en_US: Target model slug (e.g. h3-pro, h3-max, h3-max-turbo, magi-2, flux-3).
+      zh_Hans: 模型标识，例如 h3-pro、h3-max、h3-max-turbo、magi-2、flux-3。
+    llm_description: Fablun model slug to quote.
+    form: llm
+  - name: resolution
+    type: string
+    required: false
+    default: 480p
+    label:
+      en_US: Resolution
+      zh_Hans: 分辨率
+    human_description:
+      en_US: Target resolution string.
+      zh_Hans: 目标分辨率。
+    llm_description: Resolution string.
+    form: llm
+  - name: duration
+    type: number
+    required: false
+    default: 5
+    label:
+      en_US: Duration (Seconds)
+      zh_Hans: 时长（秒）
+    human_description:
+      en_US: Target video duration in seconds.
+      zh_Hans: 目标视频时长（秒）。
+    llm_description: Duration in seconds.
+    form: llm
+  - name: aspect_ratio
+    type: string
+    required: false
+    default: "16:9"
+    label:
+      en_US: Aspect Ratio
+      zh_Hans: 画面比例
+    human_description:
+      en_US: Target aspect ratio.
+      zh_Hans: 画面比例。
+    llm_description: Aspect ratio.
+    form: llm
+extra:
+  python:
+    source: tools/quote_model.py
